@@ -1,0 +1,12 @@
+@echo off
+title IT Support Toolkit Launcher
+:: Auto-elevate to Administrator
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    echo Requesting Administrator privileges...
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b
+)
+
+:: Launch the PowerShell Toolkit from the same folder
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0IT-Toolkit.ps1"
